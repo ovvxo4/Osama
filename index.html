@@ -1,313 +1,452 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>محسن الفيديو 4K & 120fps</title>
+  <title>ZYVORYNTH STUDIO — استوديو تجهيز تيك توك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      margin: 0;
-      background: #090d16;
-      color: #f8fafc;
-      padding: 20px 14px 48px;
+    :root {
+      --bg: #06070c;
+      --panel: #0e111c;
+      --panel-2: #151929;
+      --line: rgba(245, 196, 81, 0.16);
+      --line-soft: rgba(255, 255, 255, 0.08);
+      --text: #f5f7fc;
+      --muted: #9aa4b8;
+      --gold: #f5c451;
+      --gold-2: #fff0b8;
+      --violet: #9b5cff;
+      --blue: #4f8cff;
+      --ok: #22c55e;
+      --err: #ef4444;
     }
-    .container {
-      max-width: 560px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background:
+        radial-gradient(circle at 50% -12%, rgba(245, 196, 81, 0.18), transparent 44%),
+        radial-gradient(circle at 88% 12%, rgba(155, 92, 255, 0.16), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .grid-bg {
+      position: fixed; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(245,196,81,0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(245,196,81,0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(ellipse at top, black 35%, transparent 82%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; padding: 20px 16px 64px; }
+    .brand {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 16px; border-radius: 18px;
+      background: rgba(14, 17, 28, 0.88); border: 1px solid var(--line);
+      backdrop-filter: blur(14px); margin-bottom: 20px;
+    }
+    .brand-left { display: flex; align-items: center; gap: 12px; }
+    .crest {
+      width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center;
+      font-weight: 900; font-size: 19px; color: #090b10;
+      background: linear-gradient(135deg, var(--gold), var(--gold-2) 55%, var(--violet));
+      box-shadow: 0 0 26px rgba(245, 196, 81, 0.3);
+    }
+    .brand-name { font-weight: 900; font-size: 15.5px; letter-spacing: 0.6px; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+    .badge-soon {
+      font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 999px;
+      color: var(--gold-2); background: rgba(245, 196, 81, 0.12); border: 1px solid rgba(245, 196, 81, 0.35);
+    }
+    .hero { text-align: center; margin-bottom: 18px; }
+    .hero h1 {
+      font-size: clamp(25px, 6vw, 35px); font-weight: 900; line-height: 1.22;
+      background: linear-gradient(180deg, #fff 0%, var(--gold-2) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--muted); font-size: 13px; margin-top: 8px; line-height: 1.7; }
+    .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 18px; }
+    .pill {
+      font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+      background: var(--panel); border: 1px solid var(--line-soft); color: #e5e9f3;
+    }
+    .pill.gold {
+      background: linear-gradient(135deg, var(--gold), #c88a1e); color: #090b10; border-color: transparent; font-weight: 900;
     }
     .card {
-      background: #111827;
-      border: 1px solid #1f2937;
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+      background: linear-gradient(180deg, rgba(21, 25, 41, 0.94), rgba(11, 14, 23, 0.98));
+      border: 1px solid var(--line-soft); border-radius: 22px; padding: 16px; margin-bottom: 14px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
     }
-    h1 { margin: 0 0 6px; font-size: 22px; text-align: center; color: #38bdf8; }
-    p.sub { margin: 0; text-align: center; font-size: 13px; color: #94a3b8; }
-    .upload-box {
-      border: 2px dashed #334155;
-      border-radius: 14px;
-      padding: 22px 14px;
-      text-align: center;
-      cursor: pointer;
-      transition: 0.2s;
-      display: block;
+    .devices {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      background: #080a10; padding: 6px; border-radius: 16px; border: 1px solid var(--line-soft);
     }
-    .upload-box:hover { border-color: #38bdf8; background: rgba(56, 189, 248, 0.06); }
-    .upload-title { font-weight: 700; font-size: 15px; color: #e2e8f0; }
-    .upload-meta { font-size: 12px; color: #94a3b8; margin-top: 6px; }
-    input[type="file"] { display: none; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
-    .field label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 6px; }
-    select {
-      width: 100%;
-      padding: 11px;
-      border-radius: 10px;
-      border: 1px solid #334155;
-      background: #0b1220;
-      color: #fff;
-      font-size: 14px;
+    .dev-btn {
+      background: transparent; border: 1px solid transparent; color: var(--muted);
+      padding: 10px 8px; border-radius: 12px; font-family: inherit; font-weight: 800;
+      font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
     }
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 14px;
-      font-size: 13px;
-      color: #cbd5e1;
+    .dev-btn.active {
+      background: #1a1e30; color: #fff; border-color: rgba(245, 196, 81, 0.45);
     }
-    .btn {
-      width: 100%;
-      margin-top: 16px;
-      padding: 14px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(90deg, #0284c7, #4f46e5);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); display: none; }
+    .dev-btn.active .dot { display: inline-block; }
+    .dev-note { text-align: center; font-size: 11.5px; color: var(--muted); margin: 10px 0 12px; }
+    .dropzone {
+      border: 1.5px dashed rgba(245, 196, 81, 0.45); border-radius: 18px; padding: 26px 16px;
+      text-align: center; cursor: pointer; background: rgba(245, 196, 81, 0.04); transition: 0.2s;
     }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .status {
-      margin-top: 12px;
-      font-size: 13px;
-      text-align: center;
-      color: #93c5fd;
-      min-height: 20px;
+    .dropzone:hover, .dropzone.drag { background: rgba(245, 196, 81, 0.1); border-color: var(--gold); }
+    .drop-ico {
+      width: 48px; height: 48px; border-radius: 50%; margin: 0 auto 10px;
+      display: grid; place-items: center; background: rgba(245, 196, 81, 0.16); color: var(--gold); font-size: 22px; font-weight: 900;
     }
-    video {
-      width: 100%;
-      border-radius: 12px;
-      margin-top: 12px;
-      display: none;
-      background: #000;
+    .drop-title { font-size: 16px; font-weight: 800; }
+    .drop-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .tip-box {
+      margin-top: 12px; padding: 11px 13px; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--line-soft);
+      font-size: 12px; color: #d4dce9; line-height: 1.65;
     }
-    .download-btn {
-      display: none;
-      margin-top: 12px;
-      text-align: center;
-      background: #10b981;
-      color: #fff;
-      text-decoration: none;
-      padding: 12px;
-      border-radius: 12px;
-      font-weight: 700;
+    .file-bar {
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px; border-radius: 15px; background: #0b0e18; border: 1px solid var(--line-soft);
     }
-    .faq-title { margin: 0 0 12px; font-size: 17px; color: #f8fafc; }
-    details {
-      background: #0b1220;
-      border: 1px solid #1e293b;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
+    .file-bar.show { display: flex; }
+    .file-name { font-weight: 800; font-size: 13px; word-break: break-all; }
+    .file-meta { font-size: 11.5px; color: var(--muted); }
+    .x-btn { width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--line-soft); background: transparent; color: #fff; cursor: pointer; }
+    .specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .spec { background: #0a0d16; border: 1px solid var(--line-soft); border-radius: 13px; padding: 10px; text-align: center; }
+    .spec span { display: block; font-size: 11px; color: var(--muted); }
+    .spec strong { font-size: 14px; color: var(--gold-2); font-weight: 800; }
+    .toggle-row {
+      margin-top: 12px; padding: 13px 14px; border-radius: 16px;
+      background: rgba(245, 196, 81, 0.07); border: 1px solid rgba(245, 196, 81, 0.3);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-    details:last-child { margin-bottom: 0; }
-    summary { cursor: pointer; font-weight: 700; font-size: 14px; color: #e2e8f0; }
-    details p { margin: 8px 0 0; font-size: 13px; line-height: 1.7; color: #94a3b8; }
-    @media (max-width: 480px) {
-      .grid { grid-template-columns: 1fr; }
+    .toggle-row h3 { font-size: 14px; font-weight: 800; }
+    .toggle-row p { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .switch { position: relative; width: 50px; height: 28px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; inset: 0; border-radius: 999px; cursor: pointer; background: #273047; transition: 0.2s; }
+    .slider:before { content: ""; position: absolute; width: 22px; height: 22px; left: 3px; top: 3px; border-radius: 50%; background: #fff; transition: 0.2s; }
+    .switch input:checked + .slider { background: var(--gold); }
+    .switch input:checked + .slider:before { transform: translateX(22px); }
+    .btn-main {
+      width: 100%; margin-top: 12px; padding: 14px 16px; border: none; border-radius: 15px;
+      font-family: inherit; font-size: 15px; font-weight: 900; cursor: pointer;
+      background: linear-gradient(135deg, var(--gold), #d6931e); color: #090b10;
+      box-shadow: 0 10px 26px rgba(245, 196, 81, 0.28);
     }
+    .btn-main:disabled { opacity: 0.5; cursor: not-allowed; }
+    .progress-box { display: none; margin-top: 12px; padding: 13px; border-radius: 15px; background: #090c14; border: 1px solid var(--line-soft); }
+    .progress-box.show { display: block; }
+    .prog-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 800; margin-bottom: 8px; }
+    .bar-wrap { height: 10px; border-radius: 999px; background: #1c2235; overflow: hidden; }
+    .bar-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--violet), var(--gold)); transition: width 0.15s; }
+    .prog-log { font-size: 11px; color: var(--muted); margin-top: 7px; direction: ltr; text-align: left; }
+    .alert { display: none; margin-top: 12px; padding: 12px 13px; border-radius: 14px; font-size: 12px; line-height: 1.65; }
+    .alert.show { display: block; }
+    .alert.err { background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.4); color: #fecaca; }
+    .alert.ok { background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.35); color: #bbf7d0; }
+    .result-box { display: none; margin-top: 12px; }
+    .result-box.show { display: block; }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .cmp-card { background: #0a0d16; border: 1px solid var(--line-soft); border-radius: 14px; padding: 11px; }
+    .cmp-card span { font-size: 11px; color: var(--muted); display: block; }
+    .cmp-card strong { font-size: 14px; color: #fff; }
+    .btn-save {
+      display: block; width: 100%; text-align: center; text-decoration: none; padding: 13px; border-radius: 14px;
+      font-weight: 900; font-size: 14px; background: linear-gradient(135deg, var(--gold), var(--violet)); color: #090b10; margin-bottom: 8px;
+    }
+    .btn-tiktok { width: 100%; padding: 13px; border-radius: 14px; font-family: inherit; font-weight: 900; font-size: 14px; border: none; cursor: pointer; background: #fff; color: #090b10; margin-bottom: 8px; }
+    .btn-ghost { width: 100%; padding: 11px; border-radius: 13px; font-family: inherit; font-weight: 700; font-size: 13px; border: 1px solid var(--line-soft); background: transparent; color: var(--muted); cursor: pointer; }
+    .pro-preview {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px; border-radius: 16px; border: 1px solid var(--line); background: rgba(245, 196, 81, 0.05);
+    }
+    .pro-preview h3 { font-size: 14px; font-weight: 900; color: var(--gold-2); }
+    .pro-preview p { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .pill-muted { font-size: 11px; font-weight: 800; padding: 6px 11px; border-radius: 999px; background: #171c2b; color: var(--muted); border: 1px solid var(--line-soft); white-space: nowrap; }
+    .sec-title { font-size: 16px; font-weight: 900; margin-bottom: 10px; }
+    .step { display: flex; gap: 12px; padding: 12px; border-radius: 15px; background: #0a0d16; border: 1px solid var(--line-soft); margin-bottom: 8px; }
+    .step-num { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; font-weight: 900; font-size: 13px; background: rgba(245, 196, 81, 0.16); color: var(--gold); }
+    .step h4 { font-size: 13.5px; font-weight: 800; }
+    .step p { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.55; }
+    .faq-item { border-bottom: 1px solid var(--line-soft); }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q { width: 100%; background: none; border: none; color: var(--text); font-family: inherit; font-size: 13px; font-weight: 800; padding: 13px 4px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: right; }
+    .faq-a { display: none; padding: 0 4px 13px; font-size: 12px; color: var(--muted); line-height: 1.65; }
+    .faq-item.open .faq-a { display: block; }
+    footer { text-align: center; color: var(--muted); font-size: 11.5px; margin-top: 18px; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="card">
-      <h1>⚡ محسن الفيديو المجاني</h1>
-      <p class="sub">اختر ملفك، حدد الخيارات، وعالج الفيديو داخل جهازك بدون رسوم</p>
+  <div class="grid-bg"></div>
+  <main class="wrap">
+    <header class="brand">
+      <div class="brand-left">
+        <div class="crest">Z</div>
+        <div>
+          <div class="brand-name">ZYVORYNTH STUDIO</div>
+          <div class="brand-sub">استوديو تجهيز محلي • بدون رفع لسيرفر</div>
+        </div>
+      </div>
+      <div class="badge-soon">PRO قريباً</div>
+    </header>
 
-      <div style="margin-top: 16px;">
-        <label class="upload-box" for="videoInput">
-          <div class="upload-title" id="uploadTitle">📁 اضغط لاختيار ملف الفيديو من جهازك</div>
-          <div class="upload-meta" id="uploadMeta">MP4 / MOV — يُنصح بمقاطع قصيرة (5 إلى 20 ثانية)</div>
+    <section class="hero">
+      <h1>جهّز مقطعك لتيك توك بأفخم وضوح</h1>
+      <p>معالجة داخل جهازك لخصوصية كاملة، مع عرض نسبة التقدم الحية وخطوات رفع واضحة.</p>
+      <div class="pills">
+        <span class="pill gold">مجاني بالكامل الآن</span>
+        <span class="pill">أبعاد 1080×1920</span>
+        <span class="pill">تحسين حدة وتباين</span>
+        <span class="pill">من الملفات مباشرة</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="devices">
+        <button class="dev-btn active" data-dev="Apple"><span class="dot"></span>Apple</button>
+        <button class="dev-btn" data-dev="Android"><span class="dot"></span>Android</button>
+        <button class="dev-btn" data-dev="PC"><span class="dot"></span>PC</button>
+      </div>
+      <div class="dev-note" id="devNote">الوضع الحالي: Apple — قابل للتغيير</div>
+
+      <input id="fileInput" type="file" accept="video/mp4,video/quicktime,video/*" hidden />
+      <div class="dropzone" id="dropzone">
+        <div class="drop-ico">↑</div>
+        <div class="drop-title">اختر الفيديو من الملفات</div>
+        <div class="drop-sub">MP4 أو MOV • المعالجة داخل جهازك</div>
+      </div>
+
+      <div class="tip-box">
+        <strong>تنبيه الآيفون:</strong> اختر المقطع من <strong>تصفح ← الملفات</strong>، وخلّ الشاشة مفتوحة أثناء التجهيز.
+      </div>
+
+      <div class="file-bar" id="fileBar">
+        <div>
+          <div class="file-name" id="fileName">—</div>
+          <div class="file-meta" id="fileMeta">—</div>
+        </div>
+        <button class="x-btn" id="clearBtn">✕</button>
+      </div>
+
+      <div class="specs" id="specs" style="display:none;">
+        <div class="spec"><span>الدقة</span><strong id="spRes">—</strong></div>
+        <div class="spec"><span>المدة</span><strong id="spDur">—</strong></div>
+        <div class="spec"><span>الحجم</span><strong id="spSize">—</strong></div>
+      </div>
+
+      <div class="toggle-row">
+        <div>
+          <h3>تحسين الحدة لتيك توك</h3>
+          <p>فلتر تباين وتشبع محلي داخل المتصفح (ليس رفع ذكاء اصطناعي خارجي).</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="sharpToggle" checked />
+          <span class="slider"></span>
         </label>
-        <input type="file" id="videoInput" accept="video/*" />
       </div>
 
-      <div class="grid">
-        <div class="field">
-          <label for="resolution">الدقة المطلوبة</label>
-          <select id="resolution">
-            <option value="1920:1080">1080p (سريع)</option>
-            <option value="2560:1440">2K (متوازن)</option>
-            <option value="3840:2160" selected>4K (أعلى أبعاد)</option>
-          </select>
-        </div>
+      <button class="btn-main" id="processBtn" disabled>⚡ بدء التجهيز</button>
 
-        <div class="field">
-          <label for="fps">عدد الفريمات</label>
-          <select id="fps">
-            <option value="60" selected>60 فريم (60fps)</option>
-            <option value="120">120 فريم (120fps)</option>
-          </select>
+      <div class="progress-box" id="progressBox">
+        <div class="prog-top">
+          <span id="progStatus">جاري التجهيز...</span>
+          <span id="progPct">0%</span>
         </div>
-
-        <div class="field">
-          <label for="style">أسلوب التحسين</label>
-          <select id="style">
-            <option value="balanced" selected>متوازن (حدة + نعومة)</option>
-            <option value="sharp">حدة عالية (للتفاصيل)</option>
-            <option value="smooth">نعومة حركة (للسريع)</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="quality">جودة الضغط</label>
-          <select id="quality">
-            <option value="24">سريع (حجم أصغر)</option>
-            <option value="20" selected>ممتاز (موصى به)</option>
-            <option value="17">عالي جداً (أبطأ)</option>
-          </select>
-        </div>
+        <div class="bar-wrap"><div class="bar-fill" id="barFill"></div></div>
+        <div class="prog-log" id="progLog">engine: idle</div>
       </div>
 
-      <label class="check-row">
-        <input type="checkbox" id="keepAudio" checked />
-        <span>الإبقاء على الصوت الأصلي للمقطع</span>
-      </label>
+      <div class="alert err" id="errBox"></div>
+      <div class="alert ok" id="okBox"></div>
 
-      <button class="btn" id="processBtn" disabled>بدء المعالجة</button>
-      <div class="status" id="status">ارفع ملف فيديو لتفعيل الخيارات</div>
+      <div class="result-box" id="resultBox">
+        <div class="compare">
+          <div class="cmp-card"><span>قبل</span><strong id="cmpBefore">—</strong></div>
+          <div class="cmp-card"><span>بعد</span><strong id="cmpAfter">—</strong></div>
+        </div>
+        <a class="btn-save" id="downloadLink" download="zyvorynth-studio.webm">⬇ 1. احفظ الفيديو</a>
+        <button class="btn-tiktok" id="tiktokBtn">♪ 2. افتح صفحة رفع تيك توك</button>
+        <button class="btn-ghost" id="againBtn">تجهيز مقطع آخر</button>
+      </div>
+    </section>
 
-      <video id="sourcePreview" controls playsinline></video>
-      <video id="outputPreview" controls playsinline></video>
-      <a id="downloadLink" class="download-btn" download="enhanced.mp4">⬇️ تحميل الفيديو بعد التحسين</a>
-    </div>
+    <section class="card">
+      <div class="pro-preview">
+        <div>
+          <h3>ZYVORYNTH PRO &amp; Apple Pay</h3>
+          <p>تصدير MP4 صوتي متكامل ومعالجة سيرفرية قيد التجهيز — غير مفعّلة حالياً.</p>
+        </div>
+        <span class="pill-muted">قريباً</span>
+      </div>
+    </section>
 
-    <div class="card">
-      <h2 class="faq-title">الأسئلة الشائعة (FAQ)</h2>
+    <section class="card">
+      <div class="sec-title">خطوات الرفع السريعة</div>
+      <div class="step"><div class="step-num">1</div><div><h4>صدّر بأعلى جودة</h4><p>من الكاميرا أو تطبيق المونتاج بدقة 1080p أو أعلى.</p></div></div>
+      <div class="step"><div class="step-num">2</div><div><h4>اختر الملف هنا</h4><p>ارفع المقطع من «الملفات» واحفظ النتيجة بعد الانتهاء.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div><h4>ارفع على تيك توك</h4><p>افتح صفحة الرفع من الزر الثاني بدون إضافات ضغط داخل التطبيق.</p></div></div>
+    </section>
 
-      <details open>
-        <summary>هل الموقع مجاني بالكامل؟</summary>
-        <p>نعم، المعالجة تتم داخل متصفحك بدون سيرفرات مدفوعة ولا اشتراكات.</p>
-      </details>
+    <section class="card">
+      <div class="sec-title">أسئلة صريحة</div>
+      <div class="faq-item">
+        <button class="faq-q">هل الملف ينرفع لسيرفر؟<span>+</span></button>
+        <div class="faq-a">لا، كل شيء يتم داخل متصفحك.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">ليه الصيغة WebM؟<span>+</span></button>
+        <div class="faq-a">لأن التسجيل المباشر في المتصفح يعتمد غالباً على WebM، ودعم الصوت يختلف حسب المتصفح.</div>
+      </div>
+    </section>
 
-      <details>
-        <summary>ليش المعالجة أحياناً تطول أو توقف على الجوال؟</summary>
-        <p>لأن رفع الدقة إلى 4K مع 120 فريم يستهلك ذاكرة الجهاز؛ جرّب مقطعاً أقصر أو اختر 1080p / 60fps.</p>
-      </details>
+    <footer>ZYVORYNTH STUDIO • 2026</footer>
+  </main>
 
-      <details>
-        <summary>هل فيديوهاتي تُرفع على الإنترنت؟</summary>
-        <p>لا، الملف يُقرأ محلياً داخل المتصفح ولا يتم تخزينه في قاعدة بيانات خارجية.</p>
-      </details>
-
-      <details>
-        <summary>هل 4K و120fps هنا مثل برامج AI المدفوعة؟</summary>
-        <p>يعطي تحسيناً للأبعاد والحدة ودمج إطارات مجاناً، لكن نماذج الذكاء الاصطناعي المتخصصة تبقى أدق في التفاصيل المعقدة.</p>
-      </details>
-    </div>
-  </div>
-
-  <script src="https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js"></script>
-  <script src="https://unpkg.com/@ffmpeg/util@0.12.1/dist/umd/index.js"></script>
   <script>
-    const videoInput = document.getElementById('videoInput');
-    const uploadTitle = document.getElementById('uploadTitle');
-    const uploadMeta = document.getElementById('uploadMeta');
-    const processBtn = document.getElementById('processBtn');
-    const statusEl = document.getElementById('status');
-    const sourcePreview = document.getElementById('sourcePreview');
-    const outputPreview = document.getElementById('outputPreview');
-    const downloadLink = document.getElementById('downloadLink');
+    const $ = (id) => document.getElementById(id);
+    const fileInput = $("fileInput"), dropzone = $("dropzone"), processBtn = $("processBtn");
+    let currentFile = null, meta = { w: 0, h: 0, dur: 0 };
 
-    let selectedFile = null;
-    let ffmpeg = null;
+    const ua = navigator.userAgent;
+    let dev = /iPhone|iPad|iPod/i.test(ua) ? "Apple" : (/Android/i.test(ua) ? "Android" : "PC");
+    const setDev = (d) => {
+      dev = d;
+      document.querySelectorAll(".dev-btn").forEach(b => b.classList.toggle("active", b.dataset.dev === d));
+      $("devNote").textContent = `الوضع الحالي: ${d} — قابل للتغيير`;
+    };
+    setDev(dev);
+    document.querySelectorAll(".dev-btn").forEach(b => b.addEventListener("click", () => setDev(b.dataset.dev)));
 
-    videoInput.addEventListener('change', (e) => {
-      selectedFile = e.target.files[0];
-      if (!selectedFile) return;
+    const showErr = (m) => { $("okBox").classList.remove("show"); $("errBox").textContent = m; $("errBox").classList.add("show"); };
+    const clearAlerts = () => { $("errBox").classList.remove("show"); $("okBox").classList.remove("show"); };
+    const setProg = (pct, st, log) => {
+      const p = Math.max(0, Math.min(100, Math.round(pct)));
+      $("progressBox").classList.add("show");
+      $("barFill").style.width = p + "%";
+      $("progPct").textContent = p + "%";
+      if (st) $("progStatus").textContent = st;
+      if (log) $("progLog").textContent = log;
+    };
 
-      const sizeMB = (selectedFile.size / (1024 * 1024)).toFixed(1);
-      uploadTitle.textContent = '✅ ' + selectedFile.name;
-      uploadMeta.textContent = `الحجم: ${sizeMB} MB`;
+    dropzone.addEventListener("click", () => fileInput.click());
+    dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("drag"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("drag"));
+    dropzone.addEventListener("drop", (e) => { e.preventDefault(); dropzone.classList.remove("drag"); if (e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]); });
+    fileInput.addEventListener("change", () => { if (fileInput.files[0]) loadFile(fileInput.files[0]); });
 
-      sourcePreview.src = URL.createObjectURL(selectedFile);
-      sourcePreview.style.display = 'block';
-      outputPreview.style.display = 'none';
-      downloadLink.style.display = 'none';
-
-      processBtn.disabled = false;
-      statusEl.textContent = 'اختر الإعدادات ثم اضغط بدء المعالجة';
-    });
-
-    function buildFilter(res, fps, style) {
-      const base = `scale=${res}:flags=lanczos`;
-      if (style === 'sharp') {
-        return `${base},unsharp=7:7:1.2:5:5:0.0,minterpolate=fps=${fps}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1`;
-      }
-      if (style === 'smooth') {
-        return `${base},minterpolate=fps=${fps}:mi_mode=blend`;
-      }
-      return `${base},unsharp=5:5:0.8:5:5:0.0,minterpolate=fps=${fps}:mi_mode=blend`;
+    function loadFile(file) {
+      clearAlerts(); $("resultBox").classList.remove("show"); $("progressBox").classList.remove("show");
+      currentFile = file;
+      const u = URL.createObjectURL(file), v = document.createElement("video");
+      v.preload = "metadata"; v.muted = true; v.src = u;
+      v.onloadedmetadata = () => {
+        meta = { w: v.videoWidth || 1080, h: v.videoHeight || 1920, dur: v.duration || 0 };
+        $("fileName").textContent = file.name;
+        $("fileMeta").textContent = "تم الفحص • جاهز";
+        $("spRes").textContent = `${meta.w}×${meta.h}`;
+        $("spDur").textContent = `${meta.dur.toFixed(1)}s`;
+        $("spSize").textContent = `${(file.size / 1048576).toFixed(1)} MB`;
+        $("fileBar").classList.add("show"); $("specs").style.display = "grid"; processBtn.disabled = false;
+        URL.revokeObjectURL(u);
+      };
+      v.onerror = () => { URL.revokeObjectURL(u); showErr("تعذر قراءة الفيديو. جرّب ملفاً من مجلد الملفات."); };
     }
 
-    processBtn.addEventListener('click', async () => {
-      if (!selectedFile) return;
-      processBtn.disabled = true;
-      statusEl.textContent = 'جاري تحميل محرك المعالجة...';
+    $("clearBtn").addEventListener("click", () => {
+      currentFile = null; fileInput.value = ""; $("fileBar").classList.remove("show");
+      $("specs").style.display = "none"; processBtn.disabled = true; clearAlerts();
+    });
+
+    processBtn.addEventListener("click", async () => {
+      if (!currentFile) return;
+      clearAlerts(); $("resultBox").classList.remove("show"); processBtn.disabled = true;
+      const sharp = $("sharpToggle").checked, outW = 1080, outH = 1920;
+      const url = URL.createObjectURL(currentFile), video = document.createElement("video");
+      video.src = url; video.playsInline = true; video.muted = false;
+      let bgPaused = false;
+      const onVis = () => { if (document.hidden) { bgPaused = true; video.pause(); } };
+      document.addEventListener("visibilitychange", onVis);
 
       try {
-        const { FFmpeg } = FFmpegWASM;
-        const { fetchFile } = FFmpegUtil;
+        setProg(5, "جاري تجهيز المحرك...", "stream: init");
+        await new Promise((res, rej) => { video.onloadedmetadata = res; video.onerror = () => rej(new Error("فشل قراءة الفيديو.")); });
+        const canvas = document.createElement("canvas"); canvas.width = outW; canvas.height = outH;
+        const ctx = canvas.getContext("2d", { alpha: false });
+        if (!canvas.captureStream || typeof MediaRecorder === "undefined") throw new Error("المتصفح لا يدعم التسجيل المحلي.");
 
-        if (!ffmpeg) {
-          ffmpeg = new FFmpeg();
-          ffmpeg.on('progress', ({ progress }) => {
-            const pct = Math.min(100, Math.round(progress * 100));
-            statusEl.textContent = `جاري المعالجة... ${pct}%`;
-          });
-          await ffmpeg.load({
-            coreURL: 'https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.js'
-          });
-        }
+        const tracks = [...canvas.captureStream(30).getVideoTracks()];
+        let audioNote = "بدون صوت";
+        try {
+          if (typeof video.captureStream === "function") {
+            const at = video.captureStream().getAudioTracks();
+            if (at.length) { tracks.push(at[0]); audioNote = "مع صوت"; }
+          }
+        } catch (_) {}
 
-        const res = document.getElementById('resolution').value;
-        const fps = document.getElementById('fps').value;
-        const style = document.getElementById('style').value;
-        const crf = document.getElementById('quality').value;
-        const keepAudio = document.getElementById('keepAudio').checked;
+        const stream = new MediaStream(tracks);
+        const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus") ? "video/webm;codecs=vp9,opus"
+          : (MediaRecorder.isTypeSupported("video/webm") ? "video/webm" : "");
+        const rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+        const chunks = [];
+        rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+        const stopped = new Promise((res) => { rec.onstop = res; });
+        rec.start(250);
 
-        await ffmpeg.writeFile('input.mp4', await fetchFile(selectedFile));
+        const dur = Math.max(video.duration || 1, 0.1);
+        await video.play();
+        const step = () => {
+          if (bgPaused) return;
+          if (video.ended || video.paused) { rec.stop(); return; }
+          ctx.fillStyle = "#06070c"; ctx.fillRect(0, 0, outW, outH);
+          const sc = Math.min(outW / (video.videoWidth || outW), outH / (video.videoHeight || outH));
+          const dw = (video.videoWidth || outW) * sc, dh = (video.videoHeight || outH) * sc;
+          ctx.filter = sharp ? "contrast(1.08) saturate(1.12)" : "none";
+          ctx.drawImage(video, (outW - dw) / 2, (outH - dh) / 2, dw, dh);
+          ctx.filter = "none";
+          setProg(8 + (video.currentTime / dur) * 88, "جاري التجهيز...", `t=${video.currentTime.toFixed(1)}s / ${dur.toFixed(1)}s`);
+          requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+        await stopped;
+        if (bgPaused) throw new Error("توقفت المعالجة لأنك طلعت من الصفحة. خلّ الشاشة مفتوحة وجرّب مرة ثانية.");
 
-        const args = [
-          '-i', 'input.mp4',
-          '-vf', buildFilter(res, fps, style),
-          '-c:v', 'libx264',
-          '-preset', 'veryfast',
-          '-crf', crf
-        ];
-
-        if (keepAudio) {
-          args.push('-c:a', 'aac', '-b:a', '192k');
-        } else {
-          args.push('-an');
-        }
-        args.push('output.mp4');
-
-        statusEl.textContent = 'جاري تطبيق الخيارات على الفيديو...';
-        await ffmpeg.exec(args);
-
-        const data = await ffmpeg.readFile('output.mp4');
-        const url = URL.createObjectURL(new Blob([data.buffer], { type: 'video/mp4' }));
-
-        outputPreview.src = url;
-        outputPreview.style.display = 'block';
-        downloadLink.href = url;
-        downloadLink.download = `enhanced-${fps}fps.mp4`;
-        downloadLink.style.display = 'block';
-        statusEl.textContent = '🎉 تم تجهيز الفيديو بنجاح!';
-      } catch (err) {
-        console.error(err);
-        statusEl.textContent = 'تعذر إتمام المعالجة؛ جرّب مقطعاً أقصر أو دقة 1080p.';
+        const blob = new Blob(chunks, { type: mime || "video/webm" });
+        const outUrl = URL.createObjectURL(blob);
+        setProg(100, "اكتمل التجهيز ✓", `done: ${audioNote}`);
+        $("cmpBefore").textContent = `${meta.w}×${meta.h}`;
+        $("cmpAfter").textContent = `${outW}×${outH} • ${audioNote}`;
+        $("downloadLink").href = outUrl;
+        $("downloadLink").download = `zyvorynth-${Date.now()}.webm`;
+        $("resultBox").classList.add("show");
+        $("okBox").textContent = `تم التجهيز (${audioNote}). احفظ الملف ثم افتح تيك توك.`;
+        $("okBox").classList.add("show");
+      } catch (e) {
+        setProg(0, "توقفت المعالجة", "error");
+        showErr(e.message || "حدث خطأ أثناء التجهيز.");
       } finally {
+        document.removeEventListener("visibilitychange", onVis);
+        URL.revokeObjectURL(url);
         processBtn.disabled = false;
       }
     });
+
+    $("tiktokBtn").addEventListener("click", () => window.open("https://www.tiktok.com/upload", "_blank", "noopener,noreferrer"));
+    $("againBtn").addEventListener("click", () => { $("resultBox").classList.remove("show"); $("progressBox").classList.remove("show"); clearAlerts(); fileInput.click(); });
+    document.querySelectorAll(".faq-q").forEach(b => b.addEventListener("click", () => {
+      const it = b.parentElement; it.classList.toggle("open");
+      b.querySelector("span").textContent = it.classList.contains("open") ? "−" : "+";
+    }));
   </script>
 </body>
 </html>
