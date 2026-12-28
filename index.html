@@ -3,40 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZYVORYNTH STUDIO — زيفورنث | فيديو وصور فائقة</title>
-  <meta name="description" content="ZYVORYNTH STUDIO (زيفورنث): استوديو تجهيز الفيديو وتعديل الصور ببكسلات عالية مع غلاف فضاء ورادار وحفظ السكربت." />
+  <title>ZYVORYNTH STUDIO — زيفورنث</title>
+  <meta name="description" content="ZYVORYNTH STUDIO (زيفورنث): أقصى جودة لتيك توك وتعديل الصور مع مقارنة قبل وبعد." />
   <style>
     :root {
       --bg: #07070c;
       --panel: #10101a;
       --panel-2: #161624;
-      --border: rgba(240, 201, 92, 0.25);
+      --border: rgba(240, 201, 92, 0.28);
       --gold: #f0c95c;
       --gold-2: #b98b24;
       --violet: #8b5cf6;
       --text: #f8fafc;
-      --muted: #a1a1b5;
+      --muted: #a8a8be;
       --danger: #ef4444;
       --danger-dark: #991b1b;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
     body {
       margin: 0;
-      background: radial-gradient(circle at 12% 0%, rgba(139,92,246,0.16), transparent 45%),
-                  radial-gradient(circle at 90% 10%, rgba(240,201,92,0.12), transparent 40%),
+      background: radial-gradient(circle at 15% 0%, rgba(139,92,246,0.16), transparent 45%),
+                  radial-gradient(circle at 85% 10%, rgba(240,201,92,0.12), transparent 40%),
                   var(--bg);
       color: var(--text);
-      padding: 18px 14px 64px;
+      padding: 18px 14px 48px;
     }
-    #bgCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
-      pointer-events: none;
-    }
-    .wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    #bgCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+    .wrap { max-width: 740px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
     .card {
       background: linear-gradient(180deg, rgba(16,16,26,0.92), rgba(22,22,36,0.92));
       backdrop-filter: blur(10px);
@@ -55,12 +48,12 @@
     h1 { margin: 0; font-size: 19px; }
     .sub { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
     .badge {
-      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
       background: rgba(240,201,92,0.14); border: 1px solid rgba(240,201,92,0.4); color: var(--gold);
     }
     .cover-hud {
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      width: 100%; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(240, 201, 92, 0.16);
+      width: 100%; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(240,201,92,0.16);
     }
     .hud-modes { display: flex; gap: 6px; flex-wrap: wrap; }
     .hud-btn {
@@ -68,34 +61,25 @@
       border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05);
       color: var(--text); cursor: pointer;
     }
-    .hud-btn.active {
-      background: linear-gradient(135deg, var(--gold), var(--gold-2));
-      color: #09090f; border-color: transparent;
-    }
+    .hud-btn.active { background: linear-gradient(135deg, var(--gold), var(--gold-2)); color: #09090f; border-color: transparent; }
     .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .tab-btn {
       padding: 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12);
       background: rgba(255,255,255,0.04); color: var(--text); font-weight: 800; cursor: pointer;
     }
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--gold), var(--gold-2));
-      color: #09090f; border-color: transparent;
-    }
-    .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    @media (max-width: 580px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
-    label.lbl { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
-    select, input[type="range"], input[type="search"] {
-      width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14);
-      background: #0b0b13; color: var(--text); padding: 10px 12px; font-size: 13.5px;
-    }
+    .tab-btn.active { background: linear-gradient(135deg, var(--gold), var(--gold-2)); color: #09090f; border-color: transparent; }
     .drop {
-      border: 1.5px dashed rgba(240,201,92,0.45); border-radius: 16px;
+      border: 1.5px dashed rgba(240,201,92,0.5); border-radius: 16px;
       padding: 18px; text-align: center; cursor: pointer; background: rgba(255,255,255,0.02);
     }
     .drop:hover { border-color: var(--gold); background: rgba(240,201,92,0.05); }
     .meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; font-size: 12.5px; color: var(--muted); }
     .pill { background: rgba(255,255,255,0.07); padding: 5px 10px; border-radius: 999px; }
+    label.lbl { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 6px; font-weight: 700; }
+    select, input[type="search"], input[type="range"] {
+      width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14);
+      background: #0b0b13; color: var(--text); padding: 10px 12px; font-size: 13.5px;
+    }
     .row-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
     button, a.btn-link {
       border: 0; border-radius: 14px; padding: 13px 16px; font-weight: 800; font-size: 14px;
@@ -108,7 +92,24 @@
     .bar-bg { height: 11px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; margin-top: 12px; }
     .bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--violet)); transition: width 0.2s; }
     .status { margin-top: 8px; font-size: 13px; color: var(--gold); }
-    video, img.preview-img { width: 100%; border-radius: 14px; background: #000; margin-top: 10px; max-height: 380px; object-fit: contain; }
+    video { width: 100%; border-radius: 14px; background: #000; margin-top: 10px; max-height: 380px; }
+    .compare-box {
+      position: relative; width: 100%; height: 360px; border-radius: 14px; overflow: hidden;
+      background: #000; margin-top: 10px; border: 1px solid rgba(255,255,255,0.12);
+    }
+    .compare-box img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+    }
+    .compare-after-wrap {
+      position: absolute; inset: 0; overflow: hidden; width: 50%;
+      border-left: 2px solid var(--gold);
+    }
+    .compare-tag {
+      position: absolute; top: 10px; padding: 4px 10px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 800; background: rgba(0,0,0,0.7); color: var(--gold); z-index: 2;
+    }
+    .tag-before { right: 10px; }
+    .tag-after { left: 10px; }
     .save-box {
       margin-top: 12px; padding: 12px; border-radius: 14px;
       background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.35); display: none;
@@ -118,7 +119,11 @@
       background: rgba(0,0,0,0.22); margin-bottom: 8px;
     }
     summary { cursor: pointer; font-weight: 700; font-size: 13.5px; color: var(--gold); }
-    details p { margin: 8px 0 0; font-size: 13px; color: var(--muted); line-height: 1.65; }
+    details p, details ol { margin: 8px 0 0; font-size: 13px; color: var(--muted); line-height: 1.7; padding-right: 18px; }
+    .footer-brand {
+      text-align: center; margin-top: 18px; font-size: 14px; font-weight: 800;
+      letter-spacing: 0.6px; color: var(--gold);
+    }
     .hidden { display: none; }
   </style>
 </head>
@@ -131,10 +136,10 @@
         <div class="logo">Z</div>
         <div>
           <h1>ZYVORYNTH STUDIO <span style="color:var(--gold);font-size:13px;">· زيفورنث</span></h1>
-          <div class="sub">استوديو فخم للفيديو والصور — حفظ تلقائي للسكربت والإعدادات</div>
+          <div class="sub">أقصى جودة لتيك توك وتعديل الصور — حفظ تلقائي للسكربت</div>
         </div>
       </div>
-      <div class="badge">PRO · قريباً</div>
+      <div class="badge">ULTRA · PRO قريباً</div>
       <div class="cover-hud">
         <span class="sub">الغلاف المتحرك: <b>ZYVORYNTH RADAR / SPACE</b></span>
         <div class="hud-modes">
@@ -147,16 +152,16 @@
     </div>
 
     <div class="tabs">
-      <button id="tabVideoBtn" class="tab-btn active" type="button">🎬 استوديو الفيديو</button>
-      <button id="tabPhotoBtn" class="tab-btn" type="button">🖼️ استوديو الصور (بكسلات عالية)</button>
+      <button id="tabVideoBtn" class="tab-btn active" type="button">🎬 فيديو تيك توك (أقصى جودة)</button>
+      <button id="tabPhotoBtn" class="tab-btn" type="button">🖼️ تعديل الصور (قبل / بعد)</button>
     </div>
 
     <!-- قسم الفيديو -->
     <section id="videoSection">
       <div class="card">
         <label class="drop" for="videoInput">
-          <div style="font-weight:800;font-size:15px;color:var(--gold);">اختر مقطع فيديو</div>
-          <div class="sub">لن يبدأ التجهيز بدون اختيار مقطع</div>
+          <div style="font-weight:800;font-size:15px;color:var(--gold);">اختر المقطع من «الملفات»</div>
+          <div class="sub">ممنوع البدء بدون مقطع — جودة ناعمة وقوية</div>
           <input id="videoInput" type="file" accept="video/*" hidden />
         </label>
         <div class="meta" id="videoMeta"><span class="pill">الحالة: لا يوجد مقطع محدد</span></div>
@@ -164,59 +169,12 @@
       </div>
 
       <div class="card" style="margin-top:14px;">
-        <div style="font-weight:800;margin-bottom:10px;color:var(--gold);">إعدادات الفيديو القصوى</div>
-        <div class="grid3">
-          <div>
-            <label class="lbl" for="resSelect">الدقة / الأبعاد</label>
-            <select id="resSelect">
-              <option value="original" selected>أصلية (يحفظ الأبعاد)</option>
-              <option value="4k">4K (3840×2160)</option>
-              <option value="1440p">1440p (2560×1440)</option>
-              <option value="1080p">1080p (1920×1080)</option>
-              <option value="tiktok">عمودي تيك توك (1080×1920)</option>
-            </select>
-          </div>
-          <div>
-            <label class="lbl" for="styleSelect">أسلوب التلوين</label>
-            <select id="styleSelect">
-              <option value="ultra" selected>أقصى حدة وتباين</option>
-              <option value="cinema">سينمائي داكن</option>
-              <option value="gold">وهج ذهبي</option>
-              <option value="vivid">حيوية عالية</option>
-              <option value="clean">تنظيف ناعم</option>
-            </select>
-          </div>
-          <div>
-            <label class="lbl" for="bitrateSelect">معدل البت</label>
-            <select id="bitrateSelect">
-              <option value="60000000" selected>أقصى حد (60 Mbps)</option>
-              <option value="35000000">عالي جداً (35 Mbps)</option>
-              <option value="18000000">متوازن (18 Mbps)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid2" style="margin-top:10px;">
-          <div>
-            <label class="lbl" for="sharpRange">الحدة والتباين: <span id="sharpVal">140%</span></label>
-            <input id="sharpRange" type="range" min="100" max="185" value="140" />
-          </div>
-          <div>
-            <label class="lbl" for="satRange">التشبع والسطوع: <span id="satVal">130%</span></label>
-            <input id="satRange" type="range" min="80" max="185" value="130" />
-          </div>
-        </div>
-
-        <div class="grid2" style="margin-top:10px;">
-          <label class="pill" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-            <input id="audioToggle" type="checkbox" checked />
-            <span>دمج الصوت الأصلي (Web Audio)</span>
-          </label>
-          <label class="pill" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-            <input id="autoSaveToggle" type="checkbox" checked />
-            <span>حفظ السكربت والإعدادات تلقائياً</span>
-          </label>
-        </div>
+        <label class="lbl" for="tiktokModeSelect">وضع الجودة</label>
+        <select id="tiktokModeSelect">
+          <option value="max_tiktok" selected>أقصى جودة لتيك توك (1080×1920 · 60fps · ناعم وقوي)</option>
+          <option value="max_orig">أقصى جودة مع حفظ أبعاد المقطع الأصلية</option>
+          <option value="max_4k">أقصى محاولة 4K (حسب قدرة الجهاز)</option>
+        </select>
 
         <div class="row-btns">
           <button id="startVideoBtn" class="btn-gold" disabled>⚡ بدء التجهيز</button>
@@ -224,13 +182,14 @@
         </div>
 
         <div class="bar-bg"><div id="videoBar" class="bar"></div></div>
-        <div id="videoStatus" class="status">اختر مقطعاً لتفعيل «بدء التجهيز».</div>
+        <div id="videoStatus" class="status">اختر مقطعاً من الملفات لتفعيل «بدء التجهيز».</div>
 
         <div id="videoSaveBox" class="save-box">
           <div id="videoResultText" style="font-weight:800;color:#86efac;margin-bottom:8px;">اكتمل التجهيز</div>
           <div class="row-btns" style="margin-top:0;">
-            <a id="videoDownloadLink" class="btn-gold" download="zyvorynth-video.webm">⬇ حفظ الفيديو</a>
+            <a id="videoDownloadLink" class="btn-gold" download="zyvorynth-tiktok.webm">⬇ حفظ الفيديو</a>
             <button id="videoShareBtn" class="btn-ghost" type="button">📤 مشاركة الملف</button>
+            <a class="btn-ghost" href="https://www.tiktok.com/upload" target="_blank" rel="noopener noreferrer">♪ رفع تيك توك</a>
           </div>
         </div>
       </div>
@@ -240,489 +199,43 @@
     <section id="photoSection" class="hidden">
       <div class="card">
         <label class="drop" for="photoInput">
-          <div style="font-weight:800;font-size:15px;color:var(--gold);">اختر صورة لتعديلها ببكسلات عالية</div>
-          <div class="sub">مضاعفة أبعاد، حدة فائقة، تشبع، وتصدير PNG/JPEG عالي الجودة</div>
+          <div style="font-weight:800;font-size:15px;color:var(--gold);">اختر صورة لرفع البكسلات</div>
+          <div class="sub">مقارنة مباشرة قبل وبعد بدون خيارات معقدة</div>
           <input id="photoInput" type="file" accept="image/*" hidden />
         </label>
         <div class="meta" id="photoMeta"><span class="pill">الحالة: لا توجد صورة محددة</span></div>
-        <img id="photoPreview" class="preview-img" alt="معاينة الصورة" />
+
+        <div class="compare-box" id="compareBox" style="display:none;">
+          <span class="compare-tag tag-before">قبل</span>
+          <span class="compare-tag tag-after">بعد</span>
+          <img id="beforeImg" alt="قبل" />
+          <div class="compare-after-wrap" id="afterWrap">
+            <img id="afterImg" alt="بعد" />
+          </div>
+        </div>
+        <div id="compareSliderRow" style="display:none;margin-top:10px;">
+          <label class="lbl" for="compareSlider">اسحب لمقارنة قبل وبعد: <span id="compareVal">50%</span></label>
+          <input id="compareSlider" type="range" min="0" max="100" value="50" />
+        </div>
       </div>
 
       <div class="card" style="margin-top:14px;">
-        <div style="font-weight:800;margin-bottom:10px;color:var(--gold);">خيارات رفع وتعديل البكسلات</div>
-        <div class="grid3">
-          <div>
-            <label class="lbl" for="scaleSelect">مضاعف البكسلات</label>
-            <select id="scaleSelect">
-              <option value="1">1x (الأصل)</option>
-              <option value="2" selected>2x (ضعف البكسلات)</option>
-              <option value="3">3x (ثلاثة أضعاف)</option>
-              <option value="4">4x (أقصى بكسلات)</option>
-            </select>
-          </div>
-          <div>
-            <label class="lbl" for="photoFmtSelect">صيغة الحفظ</label>
-            <select id="photoFmtSelect">
-              <option value="image/png" selected>PNG (أعلى نقاء)</option>
-              <option value="image/jpeg">JPEG (جودة 98%)</option>
-            </select>
-          </div>
-          <div>
-            <label class="lbl" for="photoPresetSelect">لمسة فخامة</label>
-            <select id="photoPresetSelect">
-              <option value="crisp" selected>حدة فائقة (Crisp)</option>
-              <option value="gold">وهج ذهبي</option>
-              <option value="cinema">سينمائي</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid2" style="margin-top:10px;">
-          <div>
-            <label class="lbl" for="pContrast">التباين: <span id="pContrastVal">125%</span></label>
-            <input id="pContrast" type="range" min="80" max="180" value="125" />
-          </div>
-          <div>
-            <label class="lbl" for="pSat">التشبع والسطوع: <span id="pSatVal">120%</span></label>
-            <input id="pSat" type="range" min="80" max="180" value="120" />
-          </div>
-        </div>
+        <label class="lbl" for="scaleSelect">مضاعف البكسلات</label>
+        <select id="scaleSelect">
+          <option value="1">1x</option>
+          <option value="2" selected>2x (قوي)</option>
+          <option value="3">3x (عالي جداً)</option>
+          <option value="4">4x (أقصى بكسلات)</option>
+        </select>
 
         <div class="row-btns">
-          <button id="renderPhotoBtn" class="btn-gold" disabled>✨ تجهيز الصورة ببكسلات عالية</button>
+          <button id="renderPhotoBtn" class="btn-gold" disabled>✨ تجهيز الصورة</button>
           <a id="photoDownloadLink" class="btn-ghost" style="display:none;" download="zyvorynth-hd.png">⬇ حفظ الصورة</a>
         </div>
         <div id="photoStatus" class="status">اختر صورة للبدء.</div>
       </div>
     </section>
 
-    <!-- حفظ السكربت والنسخ الاحتياطي -->
+    <!-- حفظ السكربت -->
     <div class="card">
-      <div style="font-weight:800;margin-bottom:8px;color:var(--gold);">حفظ السكربت والإعدادات</div>
-      <div class="sub">يتم حفظ السكربت تلقائياً داخل المتصفح، ويمكنك تصدير نسخة احتياطية أو استعادتها.</div>
-      <div class="row-btns">
-        <button id="exportScriptBtn" class="btn-ghost" type="button">💾 حفظ نسخة السكربت (JSON)</button>
-        <label class="btn-ghost" style="cursor:pointer;">
-          📥 استعادة نسخة السكربت
-          <input id="importScriptInput" type="file" accept="application/json" hidden />
-        </label>
-      </div>
-    </div>
-
-    <!-- الأسئلة الشائعة -->
-    <div class="card">
-      <div style="font-weight:800;margin-bottom:8px;color:var(--gold);">الأسئلة الشائعة (FAQ)</div>
-      <input id="faqSearch" type="search" placeholder="ابحث في الأسئلة..." style="margin-bottom:10px;" />
-      <div id="faqList">
-        <details><summary>لماذا يخرج المقطع أحياناً بلا صوت؟</summary><p>بسبب قيود المتصفح — خصوصاً Safari — عند تسجيل الصوت أثناء المعالجة المباشرة.</p></details>
-        <details><summary>هل يرفع الاستوديو الدقة فوق الأصل؟</summary><p>لا؛ يضبط الأبعاد ويعزز الحدة والتباين ومعدل البت دون اختلاق تفاصيل غير موجودة.</p></details>
-        <details><summary>ما الفرق بين «أصلية» و«4K» و«تيك توك»؟</summary><p>«أصلية» تحفظ المقاس، «تيك توك» يهيئ 1080×1920، و4K يعتمد على قدرة كرت الشاشة.</p></details>
-        <details><summary>كيف أحفظ المقطع والصور بسهولة؟</summary><p>استخدم أزرار الحفظ المباشرة أو زر المشاركة لتخزينها في ملفاتك/جهازك.</p></details>
-        <details><summary>أين أجد مقاطعي داخل «الملفات»؟</summary><p>في مجلد «التنزيلات / Downloads» ضمن iCloud Drive أو «على iPhone الخاص بي».</p></details>
-        <details><summary>هل يمكن البدء بلا ملف أو الإلغاء؟</summary><p>البدء مقفل دون ملف، وزر الإلغاء الأحمر يوقف العملية ويفرّغ الذاكرة فوراً.</p></details>
-        <details><summary>هل تُرفع المقاطع على خوادم خارجية؟</summary><p>لا؛ كل شيء يتم محلياً في متصفحك، وباقة PRO ما زالت «قريباً».</p></details>
-        <details><summary>لماذا لا يظهر «زيفورنث» فوراً في البحث؟</summary><p>لأن النطاق حديث ويحتاج فهرسة وروابط واضحة ليصعد تدريجياً.</p></details>
-        <details><summary>لماذا يظهر الشكل القديم أحياناً؟</summary><p>بسبب الكاش؛ حدّث الصفحة أو افتحها في تبويب خاص بعد جاهزية النشر.</p></details>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const STORAGE_KEY = 'zyvorynth_studio_script_v1';
-    const tabVideoBtn = document.getElementById('tabVideoBtn');
-    const tabPhotoBtn = document.getElementById('tabPhotoBtn');
-    const videoSection = document.getElementById('videoSection');
-    const photoSection = document.getElementById('photoSection');
-
-    tabVideoBtn.onclick = () => {
-      tabVideoBtn.classList.add('active'); tabPhotoBtn.classList.remove('active');
-      videoSection.classList.remove('hidden'); photoSection.classList.add('hidden');
-    };
-    tabPhotoBtn.onclick = () => {
-      tabPhotoBtn.classList.add('active'); tabVideoBtn.classList.remove('active');
-      photoSection.classList.remove('hidden'); videoSection.classList.add('hidden');
-    };
-
-    const videoInput = document.getElementById('videoInput');
-    const videoPreview = document.getElementById('videoPreview');
-    const videoMeta = document.getElementById('videoMeta');
-    const resSelect = document.getElementById('resSelect');
-    const styleSelect = document.getElementById('styleSelect');
-    const bitrateSelect = document.getElementById('bitrateSelect');
-    const sharpRange = document.getElementById('sharpRange');
-    const satRange = document.getElementById('satRange');
-    const sharpVal = document.getElementById('sharpVal');
-    const satVal = document.getElementById('satVal');
-    const audioToggle = document.getElementById('audioToggle');
-    const autoSaveToggle = document.getElementById('autoSaveToggle');
-    const startVideoBtn = document.getElementById('startVideoBtn');
-    const cancelVideoBtn = document.getElementById('cancelVideoBtn');
-    const videoBar = document.getElementById('videoBar');
-    const videoStatus = document.getElementById('videoStatus');
-    const videoSaveBox = document.getElementById('videoSaveBox');
-    const videoDownloadLink = document.getElementById('videoDownloadLink');
-    const videoShareBtn = document.getElementById('videoShareBtn');
-    const videoResultText = document.getElementById('videoResultText');
-
-    const photoInput = document.getElementById('photoInput');
-    const photoPreview = document.getElementById('photoPreview');
-    const photoMeta = document.getElementById('photoMeta');
-    const scaleSelect = document.getElementById('scaleSelect');
-    const photoFmtSelect = document.getElementById('photoFmtSelect');
-    const photoPresetSelect = document.getElementById('photoPresetSelect');
-    const pContrast = document.getElementById('pContrast');
-    const pSat = document.getElementById('pSat');
-    const pContrastVal = document.getElementById('pContrastVal');
-    const pSatVal = document.getElementById('pSatVal');
-    const renderPhotoBtn = document.getElementById('renderPhotoBtn');
-    const photoDownloadLink = document.getElementById('photoDownloadLink');
-    const photoStatus = document.getElementById('photoStatus');
-
-    let videoFile = null, videoBlob = null, videoCancelled = false;
-    let recorder = null, audioCtx = null, rafId = null;
-    let photoImg = null;
-
-    function collectState() {
-      return {
-        res: resSelect.value, style: styleSelect.value, bitrate: bitrateSelect.value,
-        sharp: sharpRange.value, sat: satRange.value, audio: audioToggle.checked,
-        scale: scaleSelect.value, photoFmt: photoFmtSelect.value, photoPreset: photoPresetSelect.value,
-        pContrast: pContrast.value, pSat: pSat.value
-      };
-    }
-
-    function applyState(s) {
-      if (!s) return;
-      if (s.res) resSelect.value = s.res;
-      if (s.style) styleSelect.value = s.style;
-      if (s.bitrate) bitrateSelect.value = s.bitrate;
-      if (s.sharp) sharpRange.value = s.sharp;
-      if (s.sat) satRange.value = s.sat;
-      if (typeof s.audio === 'boolean') audioToggle.checked = s.audio;
-      if (s.scale) scaleSelect.value = s.scale;
-      if (s.photoFmt) photoFmtSelect.value = s.photoFmt;
-      if (s.photoPreset) photoPresetSelect.value = s.photoPreset;
-      if (s.pContrast) pContrast.value = s.pContrast;
-      if (s.pSat) pSat.value = s.pSat;
-      syncLabels();
-    }
-
-    function syncLabels() {
-      sharpVal.textContent = sharpRange.value + '%';
-      satVal.textContent = satRange.value + '%';
-      pContrastVal.textContent = pContrast.value + '%';
-      pSatVal.textContent = pSat.value + '%';
-      if (autoSaveToggle.checked) localStorage.setItem(STORAGE_KEY, JSON.stringify(collectState()));
-    }
-
-    [resSelect, styleSelect, bitrateSelect, sharpRange, satRange, audioToggle, scaleSelect, photoFmtSelect, photoPresetSelect, pContrast, pSat]
-      .forEach(el => { el.addEventListener('change', syncLabels); el.addEventListener('input', syncLabels); });
-
-    try { applyState(JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null')); } catch (_) {}
-
-    document.getElementById('exportScriptBtn').onclick = () => {
-      const blob = new Blob([JSON.stringify({ app: 'ZYVORYNTH STUDIO', state: collectState() }, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'zyvorynth-script.json';
-      a.click();
-    };
-
-    document.getElementById('importScriptInput').onchange = async (e) => {
-      const f = e.target.files?.[0];
-      if (!f) return;
-      const data = JSON.parse(await f.text());
-      applyState(data.state || data);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(collectState()));
-    };
-
-    videoInput.onchange = () => {
-      const f = videoInput.files?.[0];
-      if (!f) return;
-      videoFile = f;
-      videoSaveBox.style.display = 'none';
-      videoPreview.src = URL.createObjectURL(f);
-      videoPreview.onloadedmetadata = () => {
-        videoMeta.innerHTML = `
-          <span class="pill">الأبعاد: ${videoPreview.videoWidth}×${videoPreview.videoHeight}</span>
-          <span class="pill">المدة: ${videoPreview.duration.toFixed(1)}s</span>
-          <span class="pill">الحجم: ${(f.size / 1048576).toFixed(1)} MB</span>
-        `;
-        startVideoBtn.disabled = false;
-        videoStatus.textContent = 'المقطع جاهز. اضغط «بدء التجهيز».';
-      };
-    };
-
-    function computeVideoDims(w, h) {
-      const m = resSelect.value;
-      if (m === 'tiktok') return { outW: 1080, outH: 1920 };
-      if (m === '1080p') return { outW: 1920, outH: 1080 };
-      if (m === '1440p') return { outW: 2560, outH: 1440 };
-      if (m === '4k') return { outW: 3840, outH: 2160 };
-      return { outW: w || 1280, outH: h || 720 };
-    }
-
-    function videoFilter() {
-      const c = Number(sharpRange.value), s = Number(satRange.value);
-      if (styleSelect.value === 'cinema') return `contrast(${c}%) saturate(${Math.max(80, s - 10)}%) brightness(95%)`;
-      if (styleSelect.value === 'gold') return `contrast(${c}%) saturate(${s}%) sepia(22%)`;
-      if (styleSelect.value === 'vivid') return `contrast(${Math.min(195, c + 10)}%) saturate(${Math.min(200, s + 20)}%)`;
-      if (styleSelect.value === 'clean') return `contrast(${Math.min(130, c)}) saturate(${Math.min(125, s)})`;
-      return `contrast(${c}%) saturate(${s}%) brightness(105%)`;
-    }
-
-    function cleanupVideo(workVideo) {
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = null;
-      try { if (recorder && recorder.state !== 'inactive') recorder.stop(); } catch (_) {}
-      recorder = null;
-      try { if (audioCtx) audioCtx.close(); } catch (_) {}
-      audioCtx = null;
-      if (workVideo) { workVideo.pause(); workVideo.remove(); }
-      cancelVideoBtn.disabled = true;
-      startVideoBtn.disabled = !videoFile;
-    }
-
-    cancelVideoBtn.onclick = () => {
-      videoCancelled = true;
-      cleanupVideo(null);
-      videoBar.style.width = '0%';
-      videoStatus.textContent = 'تم إلغاء التجهيز وتنظيف الذاكرة.';
-    };
-
-    startVideoBtn.onclick = async () => {
-      if (!videoFile) return;
-      videoCancelled = false;
-      videoSaveBox.style.display = 'none';
-      startVideoBtn.disabled = true;
-      cancelVideoBtn.disabled = false;
-      videoBar.style.width = '5%';
-
-      const workVideo = document.createElement('video');
-      workVideo.src = URL.createObjectURL(videoFile);
-      workVideo.playsInline = true;
-      await new Promise((res, rej) => { workVideo.onloadedmetadata = res; workVideo.onerror = rej; });
-
-      const { outW, outH } = computeVideoDims(workVideo.videoWidth, workVideo.videoHeight);
-      const canvas = document.createElement('canvas');
-      canvas.width = outW; canvas.height = outH;
-      const ctx = canvas.getContext('2d', { alpha: false });
-      ctx.filter = videoFilter();
-
-      const tracks = [...canvas.captureStream(60).getVideoTracks()];
-      let hasAudio = false;
-      if (audioToggle.checked) {
-        try {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          audioCtx = new AC();
-          const src = audioCtx.createMediaElementSource(workVideo);
-          const dest = audioCtx.createMediaStreamDestination();
-          src.connect(dest); src.connect(audioCtx.destination);
-          if (dest.stream.getAudioTracks().length) { tracks.push(...dest.stream.getAudioTracks()); hasAudio = true; }
-        } catch (_) { hasAudio = false; }
-      }
-
-      const mime = ['video/mp4;codecs=avc1,mp4a.40.2', 'video/webm;codecs=vp9,opus', 'video/webm']
-        .find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
-      const chunks = [];
-      recorder = new MediaRecorder(new MediaStream(tracks), { ...(mime ? { mimeType: mime } : {}), videoBitsPerSecond: Number(bitrateSelect.value) });
-      recorder.ondataavailable = e => { if (e.data?.size) chunks.push(e.data); };
-      const done = new Promise(r => recorder.onstop = r);
-
-      recorder.start(250);
-      await workVideo.play();
-
-      const draw = () => {
-        if (videoCancelled) return;
-        const vw = workVideo.videoWidth || outW, vh = workVideo.videoHeight || outH;
-        const scale = Math.max(outW / vw, outH / vh);
-        ctx.drawImage(workVideo, (outW - vw * scale) / 2, (outH - vh * scale) / 2, vw * scale, vh * scale);
-        const pct = workVideo.duration ? Math.min(99, Math.round((workVideo.currentTime / workVideo.duration) * 100)) : 40;
-        videoBar.style.width = pct + '%';
-        videoStatus.textContent = `جاري التجهيز (${pct}%) · ${outW}×${outH} · ${hasAudio ? 'مع صوت' : 'بدون صوت'}`;
-        if (!workVideo.ended && !workVideo.paused) rafId = requestAnimationFrame(draw);
-        else try { recorder.stop(); } catch (_) {}
-      };
-      rafId = requestAnimationFrame(draw);
-      await done;
-      cleanupVideo(workVideo);
-      if (videoCancelled || !chunks.length) return;
-
-      const ext = mime.includes('mp4') ? 'mp4' : 'webm';
-      videoBlob = new Blob(chunks, { type: mime || `video/${ext}` });
-      videoDownloadLink.href = URL.createObjectURL(videoBlob);
-      videoDownloadLink.download = `zyvorynth-${outW}x${outH}.${ext}`;
-      videoBar.style.width = '100%';
-      videoResultText.textContent = `اكتمل التجهيز · ${outW}×${outH} · ${hasAudio ? 'مع صوت ✓' : 'بدون صوت'}`;
-      videoStatus.textContent = 'جاهز للحفظ.';
-      videoSaveBox.style.display = 'block';
-    };
-
-    videoShareBtn.onclick = async () => {
-      if (!videoBlob) return;
-      const file = new File([videoBlob], videoDownloadLink.download, { type: videoBlob.type });
-      if (navigator.canShare?.({ files: [file] })) {
-        try { await navigator.share({ files: [file], title: 'ZYVORYNTH STUDIO' }); } catch (_) {}
-      } else videoDownloadLink.click();
-    };
-
-    photoInput.onchange = () => {
-      const f = photoInput.files?.[0];
-      if (!f) return;
-      const img = new Image();
-      img.onload = () => {
-        photoImg = img;
-        photoPreview.src = img.src;
-        photoMeta.innerHTML = `<span class="pill">الأبعاد الأصلية: ${img.width}×${img.height}</span>`;
-        renderPhotoBtn.disabled = false;
-        photoStatus.textContent = 'الصورة جاهزة لرفع البكسلات.';
-      };
-      img.src = URL.createObjectURL(f);
-    };
-
-    renderPhotoBtn.onclick = () => {
-      if (!photoImg) return;
-      const mult = Number(scaleSelect.value);
-      const outW = photoImg.width * mult;
-      const outH = photoImg.height * mult;
-      const canvas = document.createElement('canvas');
-      canvas.width = outW; canvas.height = outH;
-      const ctx = canvas.getContext('2d');
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-      const preset = photoPresetSelect.value === 'gold' ? ' sepia(20%)' : photoPresetSelect.value === 'cinema' ? ' brightness(95%)' : '';
-      ctx.filter = `contrast(${pContrast.value}%) saturate(${pSat.value}%)${preset}`;
-      ctx.drawImage(photoImg, 0, 0, outW, outH);
-
-      const fmt = photoFmtSelect.value;
-      const ext = fmt === 'image/png' ? 'png' : 'jpg';
-      canvas.toBlob(blob => {
-        if (!blob) return;
-        photoDownloadLink.href = URL.createObjectURL(blob);
-        photoDownloadLink.download = `zyvorynth-hd-${outW}x${outH}.${ext}`;
-        photoDownloadLink.style.display = 'inline-block';
-        photoPreview.src = photoDownloadLink.href;
-        photoMeta.innerHTML = `
-          <span class="pill">الأصل: ${photoImg.width}×${photoImg.height}</span>
-          <span class="pill">الجديد: ${outW}×${outH}</span>
-        `;
-        photoStatus.textContent = 'تم تجهيز الصورة ببكسلات عالية وجاهزة للحفظ.';
-      }, fmt, 0.98);
-    };
-
-    document.getElementById('faqSearch').oninput = (e) => {
-      const q = e.target.value.trim().toLowerCase();
-      document.querySelectorAll('#faqList details').forEach(d => {
-        d.style.display = !q || d.textContent.toLowerCase().includes(q) ? '' : 'none';
-      });
-    };
-
-    (() => {
-      const c = document.getElementById('bgCanvas');
-      if (!c) return;
-      const ctx = c.getContext('2d');
-      let mode = 'hybrid', angle = 0, raf = null;
-      let stars = [], blips = [];
-
-      function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        c.width = Math.floor(innerWidth * dpr);
-        c.height = Math.floor(innerHeight * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const count = Math.min(130, Math.floor((innerWidth * innerHeight) / 9500));
-        stars = Array.from({ length: count }, () => ({
-          x: Math.random() * innerWidth,
-          y: Math.random() * innerHeight,
-          r: Math.random() * 1.8 + 0.4,
-          v: Math.random() * 0.35 + 0.08,
-          a: Math.random() * 0.7 + 0.2
-        }));
-        blips = Array.from({ length: 5 }, () => ({
-          dist: Math.random() * 0.8 + 0.15,
-          ang: Math.random() * Math.PI * 2,
-          life: Math.random()
-        }));
-      }
-
-      function drawSpace() {
-        for (const s of stars) {
-          s.y += s.v;
-          if (s.y > innerHeight) { s.y = -4; s.x = Math.random() * innerWidth; }
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(248, 250, 252, ${s.a})`;
-          ctx.fill();
-        }
-      }
-
-      function drawRadar() {
-        const cx = innerWidth * 0.5;
-        const cy = innerHeight * 0.32;
-        const maxR = Math.min(innerWidth, innerHeight) * 0.55;
-        ctx.save();
-        ctx.translate(cx, cy);
-        for (let i = 1; i <= 4; i++) {
-          ctx.beginPath();
-          ctx.arc(0, 0, (maxR * i) / 4, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(240, 201, 92, ${i === 4 ? 0.14 : 0.09})`;
-          ctx.lineWidth = 1;
-          ctx.stroke();
-        }
-        ctx.beginPath();
-        ctx.moveTo(-maxR, 0); ctx.lineTo(maxR, 0);
-        ctx.moveTo(0, -maxR); ctx.lineTo(0, maxR);
-        ctx.strokeStyle = 'rgba(139, 92, 246, 0.12)';
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.arc(0, 0, maxR, angle - 0.55, angle);
-        ctx.closePath();
-        ctx.fillStyle = 'rgba(240, 201, 92, 0.14)';
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(Math.cos(angle) * maxR, Math.sin(angle) * maxR);
-        ctx.strokeStyle = 'rgba(240, 201, 92, 0.7)';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        for (const b of blips) {
-          const diff = ((angle - b.ang) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
-          if (diff < 0.6) b.life = 1;
-          else b.life = Math.max(0.08, b.life * 0.985);
-          ctx.beginPath();
-          ctx.arc(Math.cos(b.ang) * maxR * b.dist, Math.sin(b.ang) * maxR * b.dist, 3.2, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(139, 92, 246, ${b.life})`;
-          ctx.fill();
-        }
-        ctx.restore();
-      }
-
-      function loop() {
-        ctx.clearRect(0, 0, innerWidth, innerHeight);
-        if (mode === 'hybrid' || mode === 'space') drawSpace();
-        if (mode === 'hybrid' || mode === 'radar') drawRadar();
-        angle = (angle + 0.016) % (Math.PI * 2);
-        if (mode !== 'off') raf = requestAnimationFrame(loop);
-      }
-
-      document.querySelectorAll('.hud-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.hud-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          mode = btn.dataset.bg;
-          cancelAnimationFrame(raf);
-          ctx.clearRect(0, 0, innerWidth, innerHeight);
-          if (mode !== 'off') loop();
-        });
-      });
-
-      window.addEventListener('resize', resize);
-      resize();
-      loop();
-    })();
-  </script>
-</body>
-</html>
+      <div style="font-weight:800;margin-bottom:6px;color:var(--gold);">
