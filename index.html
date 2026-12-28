@@ -238,4 +238,381 @@
 
     <!-- حفظ السكربت -->
     <div class="card">
-      <div style="font-weight:800;margin-bottom:6px;color:var(--gold);">
+      <div style="font-weight:800;margin-bottom:6px;color:var(--gold);">حفظ السكربت</div>
+      <div class="sub">محفوظ تلقائياً في المتصفح مع إمكانية تصدير أو استعادة نسخة JSON.</div>
+      <div class="row-btns">
+        <button id="exportScriptBtn" class="btn-ghost" type="button">💾 حفظ نسخة السكربت</button>
+        <label class="btn-ghost" style="cursor:pointer;">
+          📥 استعادة السكربت
+          <input id="importScriptInput" type="file" accept="application/json" hidden />
+        </label>
+      </div>
+    </div>
+
+    <!-- الأسئلة الشائعة المهمة -->
+    <div class="card">
+      <div style="font-weight:800;margin-bottom:8px;color:var(--gold);">الأسئلة الشائعة (المهمة)</div>
+      <input id="faqSearch" type="search" placeholder="ابحث في الأسئلة..." style="margin-bottom:10px;" />
+      <div id="faqList">
+        <details open>
+          <summary>كيف أنشر على تيك توك بدون ما تخرب الجودة؟</summary>
+          <ol>
+            <li>حط المقطع في الموقع من <b>الملفات</b>.</li>
+            <li>خلّ التجهيز يكتمل واحفظه في <b>الملفات</b>.</li>
+            <li>ارفع المقطع من <b>الملفات</b> إلى <b>تيك توك</b> مباشرة.</li>
+          </ol>
+        </details>
+        <details>
+          <summary>ليش أحياناً يعلق المقطع أو يتغير الصوت؟</summary>
+          <p>المعالجة المحلية داخل المتصفح تعتمد على قدرة الجهاز ودعم المتصفح لتسجيل الصوت؛ للمقاطع الطويلة أو الحساسة يُفضّل التصدير من تطبيق المونتاج.</p>
+        </details>
+        <details>
+          <summary>هل أقدر أبدأ التجهيز بدون مقطع أو ألغيه؟</summary>
+          <p>لا يمكن البدء بدون مقطع، وزر الإلغاء الأحمر يوقف العملية ويفرّغ الذاكرة فوراً.</p>
+        </details>
+        <details>
+          <summary>ليش ما يظهر الشكل الجديد أحياناً في المتصفح؟</summary>
+          <p>بسبب الكاش؛ حدّث الصفحة أو افتحها في تبويب خاص بعد جاهزية النشر.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="footer-brand">2026 .Zyvorynth.</div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'zyvorynth_final_script_v1';
+    const tabVideoBtn = document.getElementById('tabVideoBtn');
+    const tabPhotoBtn = document.getElementById('tabPhotoBtn');
+    const videoSection = document.getElementById('videoSection');
+    const photoSection = document.getElementById('photoSection');
+
+    tabVideoBtn.onclick = () => {
+      tabVideoBtn.classList.add('active'); tabPhotoBtn.classList.remove('active');
+      videoSection.classList.remove('hidden'); photoSection.classList.add('hidden');
+    };
+    tabPhotoBtn.onclick = () => {
+      tabPhotoBtn.classList.add('active'); tabVideoBtn.classList.remove('active');
+      photoSection.classList.remove('hidden'); videoSection.classList.add('hidden');
+    };
+
+    const videoInput = document.getElementById('videoInput');
+    const videoPreview = document.getElementById('videoPreview');
+    const videoMeta = document.getElementById('videoMeta');
+    const tiktokModeSelect = document.getElementById('tiktokModeSelect');
+    const startVideoBtn = document.getElementById('startVideoBtn');
+    const cancelVideoBtn = document.getElementById('cancelVideoBtn');
+    const videoBar = document.getElementById('videoBar');
+    const videoStatus = document.getElementById('videoStatus');
+    const videoSaveBox = document.getElementById('videoSaveBox');
+    const videoDownloadLink = document.getElementById('videoDownloadLink');
+    const videoShareBtn = document.getElementById('videoShareBtn');
+    const videoResultText = document.getElementById('videoResultText');
+
+    const photoInput = document.getElementById('photoInput');
+    const photoMeta = document.getElementById('photoMeta');
+    const scaleSelect = document.getElementById('scaleSelect');
+    const renderPhotoBtn = document.getElementById('renderPhotoBtn');
+    const photoDownloadLink = document.getElementById('photoDownloadLink');
+    const photoStatus = document.getElementById('photoStatus');
+    const compareBox = document.getElementById('compareBox');
+    const compareSliderRow = document.getElementById('compareSliderRow');
+    const compareSlider = document.getElementById('compareSlider');
+    const compareVal = document.getElementById('compareVal');
+    const beforeImg = document.getElementById('beforeImg');
+    const afterImg = document.getElementById('afterImg');
+    const afterWrap = document.getElementById('afterWrap');
+
+    let videoFile = null, videoBlob = null, videoCancelled = false;
+    let recorder = null, audioCtx = null, rafId = null;
+    let photoImg = null, originalPhotoUrl = '';
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        mode: tiktokModeSelect.value,
+        scale: scaleSelect.value
+      }));
+    }
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (saved?.mode) tiktokModeSelect.value = saved.mode;
+      if (saved?.scale) scaleSelect.value = saved.scale;
+    } catch (_) {}
+
+    tiktokModeSelect.onchange = saveState;
+    scaleSelect.onchange = saveState;
+
+    document.getElementById('exportScriptBtn').onclick = () => {
+      const blob = new Blob([JSON.stringify({ app: 'ZYVORYNTH STUDIO', year: 2026, state: { mode: tiktokModeSelect.value, scale: scaleSelect.value } }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'zyvorynth-script-2026.json';
+      a.click();
+    };
+
+    document.getElementById('importScriptInput').onchange = async (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const data = JSON.parse(await f.text());
+      const st = data.state || data;
+      if (st.mode) tiktokModeSelect.value = st.mode;
+      if (st.scale) scaleSelect.value = st.scale;
+      saveState();
+    };
+
+    videoInput.onchange = () => {
+      const f = videoInput.files?.[0];
+      if (!f) return;
+      videoFile = f;
+      videoSaveBox.style.display = 'none';
+      videoPreview.src = URL.createObjectURL(f);
+      videoPreview.onloadedmetadata = () => {
+        videoMeta.innerHTML = `
+          <span class="pill">الأبعاد: ${videoPreview.videoWidth}×${videoPreview.videoHeight}</span>
+          <span class="pill">المدة: ${videoPreview.duration.toFixed(1)}s</span>
+          <span class="pill">الحجم: ${(f.size / 1048576).toFixed(1)} MB</span>
+        `;
+        startVideoBtn.disabled = false;
+        videoStatus.textContent = 'المقطع جاهز. اضغط «بدء التجهيز».';
+      };
+    };
+
+    function getDims(w, h) {
+      const mode = tiktokModeSelect.value;
+      if (mode === 'max_tiktok') return { outW: 1080, outH: 1920 };
+      if (mode === 'max_4k') return { outW: 3840, outH: 2160 };
+      return { outW: w || 1080, outH: h || 1920 };
+    }
+
+    function cleanupVideo(workVideo) {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+      try { if (recorder && recorder.state !== 'inactive') recorder.stop(); } catch (_) {}
+      recorder = null;
+      try { if (audioCtx) audioCtx.close(); } catch (_) {}
+      audioCtx = null;
+      if (workVideo) { workVideo.pause(); workVideo.remove(); }
+      cancelVideoBtn.disabled = true;
+      startVideoBtn.disabled = !videoFile;
+    }
+
+    cancelVideoBtn.onclick = () => {
+      videoCancelled = true;
+      cleanupVideo(null);
+      videoBar.style.width = '0%';
+      videoStatus.textContent = 'تم إلغاء التجهيز وتنظيف الذاكرة.';
+    };
+
+    startVideoBtn.onclick = async () => {
+      if (!videoFile) return;
+      videoCancelled = false;
+      videoSaveBox.style.display = 'none';
+      startVideoBtn.disabled = true;
+      cancelVideoBtn.disabled = false;
+      videoBar.style.width = '5%';
+
+      const workVideo = document.createElement('video');
+      workVideo.src = URL.createObjectURL(videoFile);
+      workVideo.playsInline = true;
+      await new Promise((res, rej) => { workVideo.onloadedmetadata = res; workVideo.onerror = rej; });
+
+      const { outW, outH } = getDims(workVideo.videoWidth, workVideo.videoHeight);
+      const canvas = document.createElement('canvas');
+      canvas.width = outW; canvas.height = outH;
+      const ctx = canvas.getContext('2d', { alpha: false });
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.filter = 'contrast(112%) saturate(114%) brightness(103%)';
+
+      const tracks = [...canvas.captureStream(60).getVideoTracks()];
+      let hasAudio = false;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+        const src = audioCtx.createMediaElementSource(workVideo);
+        const dest = audioCtx.createMediaStreamDestination();
+        src.connect(dest); src.connect(audioCtx.destination);
+        if (dest.stream.getAudioTracks().length) { tracks.push(...dest.stream.getAudioTracks()); hasAudio = true; }
+      } catch (_) { hasAudio = false; }
+
+      const mime = ['video/mp4;codecs=avc1,mp4a.40.2', 'video/webm;codecs=vp9,opus', 'video/webm']
+        .find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
+      const chunks = [];
+      recorder = new MediaRecorder(new MediaStream(tracks), { ...(mime ? { mimeType: mime } : {}), videoBitsPerSecond: 60000000 });
+      recorder.ondataavailable = e => { if (e.data?.size) chunks.push(e.data); };
+      const done = new Promise(r => recorder.onstop = r);
+
+      recorder.start(250);
+      await workVideo.play();
+
+      const draw = () => {
+        if (videoCancelled) return;
+        const vw = workVideo.videoWidth || outW, vh = workVideo.videoHeight || outH;
+        const scale = Math.max(outW / vw, outH / vh);
+        ctx.drawImage(workVideo, (outW - vw * scale) / 2, (outH - vh * scale) / 2, vw * scale, vh * scale);
+        const pct = workVideo.duration ? Math.min(99, Math.round((workVideo.currentTime / workVideo.duration) * 100)) : 40;
+        videoBar.style.width = pct + '%';
+        videoStatus.textContent = `جاري التجهيز (${pct}%) · ${outW}×${outH} · ${hasAudio ? 'مع صوت' : 'تحذير: تعذّر دمج الصوت'}`;
+        if (!workVideo.ended && !workVideo.paused) rafId = requestAnimationFrame(draw);
+        else try { recorder.stop(); } catch (_) {}
+      };
+      rafId = requestAnimationFrame(draw);
+      await done;
+      cleanupVideo(workVideo);
+      if (videoCancelled || !chunks.length) return;
+
+      const ext = mime.includes('mp4') ? 'mp4' : 'webm';
+      videoBlob = new Blob(chunks, { type: mime || `video/${ext}` });
+      videoDownloadLink.href = URL.createObjectURL(videoBlob);
+      videoDownloadLink.download = `zyvorynth-tiktok-${outW}x${outH}.${ext}`;
+      videoBar.style.width = '100%';
+      videoResultText.textContent = `اكتمل التجهيز · ${outW}×${outH} · ${hasAudio ? 'مع صوت ✓' : 'تحذير: بدون صوت'}`;
+      videoStatus.textContent = 'جاهز للحفظ في الملفات.';
+      videoSaveBox.style.display = 'block';
+    };
+
+    videoShareBtn.onclick = async () => {
+      if (!videoBlob) return;
+      const file = new File([videoBlob], videoDownloadLink.download, { type: videoBlob.type });
+      if (navigator.canShare?.({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: 'ZYVORYNTH STUDIO' }); } catch (_) {}
+      } else videoDownloadLink.click();
+    };
+
+    photoInput.onchange = () => {
+      const f = photoInput.files?.[0];
+      if (!f) return;
+      originalPhotoUrl = URL.createObjectURL(f);
+      const img = new Image();
+      img.onload = () => {
+        photoImg = img;
+        beforeImg.src = originalPhotoUrl;
+        afterImg.src = originalPhotoUrl;
+        compareBox.style.display = 'block';
+        compareSliderRow.style.display = 'block';
+        photoMeta.innerHTML = `<span class="pill">الأصل: ${img.width}×${img.height}</span>`;
+        renderPhotoBtn.disabled = false;
+        photoStatus.textContent = 'الصورة جاهزة لرفع البكسلات.';
+      };
+      img.src = originalPhotoUrl;
+    };
+
+    compareSlider.oninput = () => {
+      const v = Number(compareSlider.value);
+      afterWrap.style.width = v + '%';
+      compareVal.textContent = v + '%';
+    };
+
+    renderPhotoBtn.onclick = () => {
+      if (!photoImg) return;
+      const mult = Number(scaleSelect.value);
+      const outW = photoImg.width * mult;
+      const outH = photoImg.height * mult;
+      const canvas = document.createElement('canvas');
+      canvas.width = outW; canvas.height = outH;
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.filter = 'contrast(114%) saturate(112%) brightness(103%)';
+      ctx.drawImage(photoImg, 0, 0, outW, outH);
+
+      canvas.toBlob(blob => {
+        if (!blob) return;
+        const outUrl = URL.createObjectURL(blob);
+        afterImg.src = outUrl;
+        photoDownloadLink.href = outUrl;
+        photoDownloadLink.download = `zyvorynth-hd-${outW}x${outH}.png`;
+        photoDownloadLink.style.display = 'inline-block';
+        photoMeta.innerHTML = `
+          <span class="pill">قبل: ${photoImg.width}×${photoImg.height}</span>
+          <span class="pill">بعد: ${outW}×${outH}</span>
+        `;
+        photoStatus.textContent = 'تم رفع البكسلات — اسحب الشريط لمقارنة قبل وبعد.';
+      }, 'image/png');
+    };
+
+    document.getElementById('faqSearch').oninput = (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('#faqList details').forEach(d => {
+        d.style.display = !q || d.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    };
+
+    (() => {
+      const c = document.getElementById('bgCanvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      let mode = 'hybrid', angle = 0, raf = null, stars = [], blips = [];
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        c.width = Math.floor(innerWidth * dpr);
+        c.height = Math.floor(innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = Math.min(120, Math.floor((innerWidth * innerHeight) / 9500));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+          r: Math.random() * 1.8 + 0.4, v: Math.random() * 0.35 + 0.08, a: Math.random() * 0.7 + 0.2
+        }));
+        blips = Array.from({ length: 5 }, () => ({
+          dist: Math.random() * 0.8 + 0.15, ang: Math.random() * Math.PI * 2, life: Math.random()
+        }));
+      }
+
+      function drawSpace() {
+        for (const s of stars) {
+          s.y += s.v;
+          if (s.y > innerHeight) { s.y = -4; s.x = Math.random() * innerWidth; }
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(248, 250, 252, ${s.a})`; ctx.fill();
+        }
+      }
+
+      function drawRadar() {
+        const cx = innerWidth * 0.5, cy = innerHeight * 0.32;
+        const maxR = Math.min(innerWidth, innerHeight) * 0.55;
+        ctx.save(); ctx.translate(cx, cy);
+        for (let i = 1; i <= 4; i++) {
+          ctx.beginPath(); ctx.arc(0, 0, (maxR * i) / 4, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(240, 201, 92, ${i === 4 ? 0.14 : 0.09})`; ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.moveTo(0, 0); ctx.arc(0, 0, maxR, angle - 0.55, angle); ctx.closePath();
+        ctx.fillStyle = 'rgba(240, 201, 92, 0.14)'; ctx.fill();
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(angle) * maxR, Math.sin(angle) * maxR);
+        ctx.strokeStyle = 'rgba(240, 201, 92, 0.7)'; ctx.lineWidth = 2; ctx.stroke();
+        for (const b of blips) {
+          const diff = ((angle - b.ang) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+          b.life = diff < 0.6 ? 1 : Math.max(0.08, b.life * 0.985);
+          ctx.beginPath(); ctx.arc(Math.cos(b.ang) * maxR * b.dist, Math.sin(b.ang) * maxR * b.dist, 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(139, 92, 246, ${b.life})`; ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function loop() {
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+        if (mode === 'hybrid' || mode === 'space') drawSpace();
+        if (mode === 'hybrid' || mode === 'radar') drawRadar();
+        angle = (angle + 0.016) % (Math.PI * 2);
+        if (mode !== 'off') raf = requestAnimationFrame(loop);
+      }
+
+      document.querySelectorAll('.hud-btn').forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll('.hud-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          mode = btn.dataset.bg;
+          cancelAnimationFrame(raf);
+          ctx.clearRect(0, 0, innerWidth, innerHeight);
+          if (mode !== 'off') loop();
+        };
+      });
+
+      window.addEventListener('resize', resize);
+      resize(); loop();
+    })();
+  </script>
+</body>
+</html>
