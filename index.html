@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محسن الفيديو 4K & 120fps</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: #090d16;
+      color: #f8fafc;
+      padding: 20px 14px 48px;
+    }
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+    }
+    h1 { margin: 0 0 6px; font-size: 22px; text-align: center; color: #38bdf8; }
+    p.sub { margin: 0; text-align: center; font-size: 13px; color: #94a3b8; }
+    .upload-box {
+      border: 2px dashed #334155;
+      border-radius: 14px;
+      padding: 22px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+      display: block;
+    }
+    .upload-box:hover { border-color: #38bdf8; background: rgba(56, 189, 248, 0.06); }
+    .upload-title { font-weight: 700; font-size: 15px; color: #e2e8f0; }
+    .upload-meta { font-size: 12px; color: #94a3b8; margin-top: 6px; }
+    input[type="file"] { display: none; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .field label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 6px; }
+    select {
+      width: 100%;
+      padding: 11px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0b1220;
+      color: #fff;
+      font-size: 14px;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .btn {
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #0284c7, #4f46e5);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .status {
+      margin-top: 12px;
+      font-size: 13px;
+      text-align: center;
+      color: #93c5fd;
+      min-height: 20px;
+    }
+    video {
+      width: 100%;
+      border-radius: 12px;
+      margin-top: 12px;
+      display: none;
+      background: #000;
+    }
+    .download-btn {
+      display: none;
+      margin-top: 12px;
+      text-align: center;
+      background: #10b981;
+      color: #fff;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+    .faq-title { margin: 0 0 12px; font-size: 17px; color: #f8fafc; }
+    details {
+      background: #0b1220;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    details:last-child { margin-bottom: 0; }
+    summary { cursor: pointer; font-weight: 700; font-size: 14px; color: #e2e8f0; }
+    details p { margin: 8px 0 0; font-size: 13px; line-height: 1.7; color: #94a3b8; }
+    @media (max-width: 480px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>⚡ محسن الفيديو المجاني</h1>
+      <p class="sub">اختر ملفك، حدد الخيارات، وعالج الفيديو داخل جهازك بدون رسوم</p>
+
+      <div style="margin-top: 16px;">
+        <label class="upload-box" for="videoInput">
+          <div class="upload-title" id="uploadTitle">📁 اضغط لاختيار ملف الفيديو من جهازك</div>
+          <div class="upload-meta" id="uploadMeta">MP4 / MOV — يُنصح بمقاطع قصيرة (5 إلى 20 ثانية)</div>
+        </label>
+        <input type="file" id="videoInput" accept="video/*" />
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label for="resolution">الدقة المطلوبة</label>
+          <select id="resolution">
+            <option value="1920:1080">1080p (سريع)</option>
+            <option value="2560:1440">2K (متوازن)</option>
+            <option value="3840:2160" selected>4K (أعلى أبعاد)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="fps">عدد الفريمات</label>
+          <select id="fps">
+            <option value="60" selected>60 فريم (60fps)</option>
+            <option value="120">120 فريم (120fps)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="style">أسلوب التحسين</label>
+          <select id="style">
+            <option value="balanced" selected>متوازن (حدة + نعومة)</option>
+            <option value="sharp">حدة عالية (للتفاصيل)</option>
+            <option value="smooth">نعومة حركة (للسريع)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="quality">جودة الضغط</label>
+          <select id="quality">
+            <option value="24">سريع (حجم أصغر)</option>
+            <option value="20" selected>ممتاز (موصى به)</option>
+            <option value="17">عالي جداً (أبطأ)</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="check-row">
+        <input type="checkbox" id="keepAudio" checked />
+        <span>الإبقاء على الصوت الأصلي للمقطع</span>
+      </label>
+
+      <button class="btn" id="processBtn" disabled>بدء المعالجة</button>
+      <div class="status" id="status">ارفع ملف فيديو لتفعيل الخيارات</div>
+
+      <video id="sourcePreview" controls playsinline></video>
+      <video id="outputPreview" controls playsinline></video>
+      <a id="downloadLink" class="download-btn" download="enhanced.mp4">⬇️ تحميل الفيديو بعد التحسين</a>
+    </div>
+
+    <div class="card">
+      <h2 class="faq-title">الأسئلة الشائعة (FAQ)</h2>
+
+      <details open>
+        <summary>هل الموقع مجاني بالكامل؟</summary>
+        <p>نعم، المعالجة تتم داخل متصفحك بدون سيرفرات مدفوعة ولا اشتراكات.</p>
+      </details>
+
+      <details>
+        <summary>ليش المعالجة أحياناً تطول أو توقف على الجوال؟</summary>
+        <p>لأن رفع الدقة إلى 4K مع 120 فريم يستهلك ذاكرة الجهاز؛ جرّب مقطعاً أقصر أو اختر 1080p / 60fps.</p>
+      </details>
+
+      <details>
+        <summary>هل فيديوهاتي تُرفع على الإنترنت؟</summary>
+        <p>لا، الملف يُقرأ محلياً داخل المتصفح ولا يتم تخزينه في قاعدة بيانات خارجية.</p>
+      </details>
+
+      <details>
+        <summary>هل 4K و120fps هنا مثل برامج AI المدفوعة؟</summary>
+        <p>يعطي تحسيناً للأبعاد والحدة ودمج إطارات مجاناً، لكن نماذج الذكاء الاصطناعي المتخصصة تبقى أدق في التفاصيل المعقدة.</p>
+      </details>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js"></script>
+  <script src="https://unpkg.com/@ffmpeg/util@0.12.1/dist/umd/index.js"></script>
+  <script>
+    const videoInput = document.getElementById('videoInput');
+    const uploadTitle = document.getElementById('uploadTitle');
+    const uploadMeta = document.getElementById('uploadMeta');
+    const processBtn = document.getElementById('processBtn');
+    const statusEl = document.getElementById('status');
+    const sourcePreview = document.getElementById('sourcePreview');
+    const outputPreview = document.getElementById('outputPreview');
+    const downloadLink = document.getElementById('downloadLink');
+
+    let selectedFile = null;
+    let ffmpeg = null;
+
+    videoInput.addEventListener('change', (e) => {
+      selectedFile = e.target.files[0];
+      if (!selectedFile) return;
+
+      const sizeMB = (selectedFile.size / (1024 * 1024)).toFixed(1);
+      uploadTitle.textContent = '✅ ' + selectedFile.name;
+      uploadMeta.textContent = `الحجم: ${sizeMB} MB`;
+
+      sourcePreview.src = URL.createObjectURL(selectedFile);
+      sourcePreview.style.display = 'block';
+      outputPreview.style.display = 'none';
+      downloadLink.style.display = 'none';
+
+      processBtn.disabled = false;
+      statusEl.textContent = 'اختر الإعدادات ثم اضغط بدء المعالجة';
+    });
+
+    function buildFilter(res, fps, style) {
+      const base = `scale=${res}:flags=lanczos`;
+      if (style === 'sharp') {
+        return `${base},unsharp=7:7:1.2:5:5:0.0,minterpolate=fps=${fps}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1`;
+      }
+      if (style === 'smooth') {
+        return `${base},minterpolate=fps=${fps}:mi_mode=blend`;
+      }
+      return `${base},unsharp=5:5:0.8:5:5:0.0,minterpolate=fps=${fps}:mi_mode=blend`;
+    }
+
+    processBtn.addEventListener('click', async () => {
+      if (!selectedFile) return;
+      processBtn.disabled = true;
+      statusEl.textContent = 'جاري تحميل محرك المعالجة...';
+
+      try {
+        const { FFmpeg } = FFmpegWASM;
+        const { fetchFile } = FFmpegUtil;
+
+        if (!ffmpeg) {
+          ffmpeg = new FFmpeg();
+          ffmpeg.on('progress', ({ progress }) => {
+            const pct = Math.min(100, Math.round(progress * 100));
+            statusEl.textContent = `جاري المعالجة... ${pct}%`;
+          });
+          await ffmpeg.load({
+            coreURL: 'https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.js'
+          });
+        }
+
+        const res = document.getElementById('resolution').value;
+        const fps = document.getElementById('fps').value;
+        const style = document.getElementById('style').value;
+        const crf = document.getElementById('quality').value;
+        const keepAudio = document.getElementById('keepAudio').checked;
+
+        await ffmpeg.writeFile('input.mp4', await fetchFile(selectedFile));
+
+        const args = [
+          '-i', 'input.mp4',
+          '-vf', buildFilter(res, fps, style),
+          '-c:v', 'libx264',
+          '-preset', 'veryfast',
+          '-crf', crf
+        ];
+
+        if (keepAudio) {
+          args.push('-c:a', 'aac', '-b:a', '192k');
+        } else {
+          args.push('-an');
+        }
+        args.push('output.mp4');
+
+        statusEl.textContent = 'جاري تطبيق الخيارات على الفيديو...';
+        await ffmpeg.exec(args);
+
+        const data = await ffmpeg.readFile('output.mp4');
+        const url = URL.createObjectURL(new Blob([data.buffer], { type: 'video/mp4' }));
+
+        outputPreview.src = url;
+        outputPreview.style.display = 'block';
+        downloadLink.href = url;
+        downloadLink.download = `enhanced-${fps}fps.mp4`;
+        downloadLink.style.display = 'block';
+        statusEl.textContent = '🎉 تم تجهيز الفيديو بنجاح!';
+      } catch (err) {
+        console.error(err);
+        statusEl.textContent = 'تعذر إتمام المعالجة؛ جرّب مقطعاً أقصر أو دقة 1080p.';
+      } finally {
+        processBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
