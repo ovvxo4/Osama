@@ -1,0 +1,17 @@
+{
+  "name": "osama",
+  "version": "1.0.0",
+  "description": "ZYVORYNTH STUDIO - Video and Photo Enhancement Tool",
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "build": "echo 'Static HTML project - no build needed'",
+    "lint": "echo 'No linter configured'"
+  },
+  "keywords": ["video", "photo", "tiktok", "enhancement"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/analytics": "^1.1.1"
+  }
+}
